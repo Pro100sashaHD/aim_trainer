@@ -1,38 +1,95 @@
-.App {
+.container {
   text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 30px;
+  color: #333;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.stats-container {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  display: inline-block;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.stats-container p {
+  margin: 5px 0;
+  font-size: 1.1;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.game-field {
+  position: relative;
+  width: 90;
+  max-width: 800px;
+  height: 500px;
+  border: 4px solid #2c3e50;
+  border-radius: 12px;
+  margin: 20px auto;
+  background-color: #ecf0f1;
+  overflow: hidden;
+  cursor: crosshair;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.target {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-color: rgb(218, 39, 39);
+  border: 4px solid rgb(175, 41, 41);
+  border-radius: 50%;
+  cursor: crosshair;
+  transform: translate(-50%, -50%); 
+  transition: transform 0.1s ease-out;
+}
+
+.target:active {
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+.start-button {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  background-color: rgb(24, 139, 24);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.start-button:hover {
+  background-color: rgb(56, 179, 56);
+}
+
+.settings {
+  margin-bottom: 20px;
+}
+
+.duration-picker {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+}
+
+.duration-picker span {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.time-btn {
+  padding: 8px 16px;
+  border: 2px solid #2c3e50;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.time-btn.active {
+  background: #2c3e50;
   color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
